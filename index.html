@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mestre das Letras - Versão Offline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdf4;
+        }
+        .font-kids {
+            font-family: 'Fredoka One', cursive;
+        }
+        .option-letter {
+            transition: all 0.3s ease;
+        }
+        .option-letter:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .option-letter:active {
+            transform: scale(0.95);
+        }
+        .correct {
+            background-color: #10b981 !important;
+            color: white !important;
+        }
+        .incorrect {
+            background-color: #ef4444 !important;
+            color: white !important;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+        .image-placeholder {
+            background: linear-gradient(45deg, #f6e05e, #68d391, #4299e1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            border-radius: 16px;
+        }
+        .example-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20 bg-emerald-50">
+    <!-- Header -->
+    <header class="bg-yellow-400 p-6 shadow-lg rounded-b-3xl mb-8 flex flex-col md:flex-row items-center justify-between">
+        <div class="flex items-center gap-4 mb-4 md:mb-0">
+            <span class="text-4xl">✏️</span>
+            <h1 class="text-2xl md:text-4xl font-kids text-blue-800">Mestre das Letras</h1>
+        </div>
+        <div class="text-blue-700 font-bold text-center md:text-left">
+            Aprender é uma aventura!
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4" id="app">
+        <!-- Landing Page -->
+        <div id="landing-page" class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-kids text-green-700 mb-8">Escolha sua missão de hoje:</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <!-- Card F-V -->
+                <button onclick="selectPair('FV')" class="bg-white border-4 border-dashed border-blue-400 p-8 rounded-3xl shadow-xl hover:scale-105 transition-transform group">
+                    <div class="text-6xl mb-4 group-hover:animate-bounce">🧚🐮</div>
+                    <h3 class="text-2xl font-kids text-blue-600 mb-2">F-V</h3>
+                    <p class="text-gray-600 font-medium">Sopro vs Vibração</p>
+                </button>
+                
+                <!-- Card M-N -->
+                <button onclick="selectPair('MN')" class="bg-white border-4 border-dashed border-blue-400 p-8 rounded-3xl shadow-xl hover:scale-105 transition-transform group">
+                    <div class="text-6xl mb-4 group-hover:animate-bounce">🐒⛵</div>
+                    <h3 class="text-2xl font-kids text-blue-600 mb-2">M-N</h3>
+                    <p class="text-gray-600 font-medium">Boca Fechada vs Aberta</p>
+                </button>
+                
+                <!-- Card P-B -->
+                <button onclick="selectPair('PB')" class="bg-white border-4 border-dashed border-blue-400 p-8 rounded-3xl shadow-xl hover:scale-105 transition-transform group">
+                    <div class="text-6xl mb-4 group-hover:animate-bounce">🦆🎈</div>
+                    <h3 class="text-2xl font-kids text-blue-600 mb-2">P-B</h3>
+                    <p class="text-gray-600 font-medium">Explosão Seca vs Sonora</p>
+                </button>
+                
+                <!-- Card T-D -->
+                <button onclick="selectPair('TD')" class="bg-white border-4 border-dashed border-blue-400 p-8 rounded-3xl shadow-xl hover:scale-105 transition-transform group">
+                    <div class="text-6xl mb-4 group-hover:animate-bounce">🐢🎲</div>
+                    <h3 class="text-2xl font-kids text-blue-600 mb-2">T-D</h3>
+                    <p class="text-gray-600 font-medium">Toque vs Som</p>
+                </button>
+                
+                <!-- Card R-RR -->
+                <button onclick="selectPair('R_RR')" class="bg-white border-4 border-dashed border-blue-400 p-8 rounded-3xl shadow-xl hover:scale-105 transition-transform group">
+                    <div class="text-6xl mb-4 group-hover:animate-bounce">🐭🚗</div>
+                    <h3 class="text-2xl font-kids text-blue-600 mb-2">R-RR</h3>
+                    <p class="text-gray-600 font-medium">Rato vs Carro</p>
+                </button>
+                
+                <!-- Card S-SS -->
+                <button onclick="selectPair('S_SS')" class="bg-white border-4 border-dashed border-blue-400 p-8 rounded-3xl shadow-xl hover:scale-105 transition-transform group">
+                    <div class="text-6xl mb-4 group-hover:animate-bounce">🐸🐦</div>
+                    <h3 class="text-2xl font-kids text-blue-600 mb-2">S-SS</h3>
+                    <p class="text-gray-600 font-medium">Serpente vs Pássaro</p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lesson Page (hidden by default) -->
+        <div id="lesson-page" class="hidden max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-2xl border-4 border-green-400">
+            <div class="flex justify-between items-start mb-6">
+                <button onclick="goBack()" class="text-blue-500 font-bold hover:underline">← Voltar</button>
+                <button onclick="playLessonAudio()" class="flex items-center gap-2 bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-full transition-colors group">
+                    <span class="text-xl group-hover:scale-110 transition-transform">🔊</span>
+                    <span class="font-bold">Ouvir Lição</span>
+                </button>
+            </div>
+            
+            <h2 id="lesson-title" class="text-3xl font-kids text-green-700 mb-6"></h2>
+            
+            <div class="bg-green-50 p-6 rounded-2xl mb-8 border-l-8 border-green-400">
+                <p id="lesson-explanation" class="text-xl text-gray-800 leading-relaxed mb-4"></p>
+                
+                <h3 class="text-xl font-kids text-green-600 mb-3">Dicas Especiais:</h3>
+                <ul id="lesson-tips" class="space-y-3">
+                    <!-- Tips will be populated by JavaScript -->
+                </ul>
+            </div>
+
+            <div class="mb-6">
+                <h3 class="text-xl font-kids text-blue-600 mb-3">Exemplos:</h3>
+                <div id="lesson-examples" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <!-- Examples will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <button onclick="startExercises()" class="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-kids text-2xl rounded-2xl shadow-lg transition-colors">
+                Vamos jogar! 🚀
+            </button>
+        </div>
+
+        <!-- Exercise Page (hidden by default) -->
+        <div id="exercise-page" class="hidden max-w-2xl mx-auto px-4">
+            <div class="flex justify-between items-center mb-4">
+                <button onclick="goBack()" class="text-blue-500 font-bold hover:underline">← Sair</button>
+                <button onclick="playInstruction()" class="flex items-center gap-2 bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-full transition-colors group">
+                    <span class="text-xl group-hover:scale-110 transition-transform">🔊</span>
+                    <span class="font-bold">Instrução</span>
+                </button>
+            </div>
+            
+            <div id="exercise-container" class="bg-white p-8 rounded-3xl shadow-2xl border-4 border-orange-400 relative overflow-hidden">
+                <!-- Loading state -->
+                <div id="loading" class="flex flex-col items-center justify-center py-20 text-center">
+                    <div class="animate-bounce text-6xl mb-4">🎨</div>
+                    <p class="text-2xl font-kids text-blue-600">Preparando os exercícios...</p>
+                </div>
+
+                <!-- Exercise content (hidden by default) -->
+                <div id="exercise-content" class="hidden">
+                    <!-- Feedback overlay -->
+                    <div id="feedback-overlay" class="hidden absolute inset-0 flex items-center justify-center z-20">
+                        <div class="text-white text-center animate-bounce">
+                            <span id="feedback-emoji" class="text-9xl mb-4 block"></span>
+                            <h3 id="feedback-title" class="text-4xl font-kids"></h3>
+                            <p id="feedback-word" class="text-2xl font-bold mt-2"></p>
+                        </div>
+                    </div>
+
+                    <!-- Image -->
+                    <div id="exercise-image-container" class="mb-6">
+                        <div id="exercise-image" class="w-full h-56 image-placeholder rounded-2xl mb-6 p-2 shadow-inner">
+                            <!-- Image will be set by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Word with missing letter -->
+                    <div class="flex items-center justify-center gap-4 mb-4">
+                        <p id="word-with-gap" class="text-4xl md:text-6xl font-kids text-blue-800 tracking-widest"></p>
+                        <button onclick="playWord()" class="text-2xl md:text-3xl p-3 bg-gray-100 rounded-full hover:bg-gray-200">🔊</button>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="grid grid-cols-2 gap-4 md:gap-6" id="options-container">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Progress -->
+                    <div class="mt-8 text-center">
+                        <p class="text-xl font-bold text-blue-600">
+                            Exercício <span id="current-exercise">1</span> de <span id="total-exercises">10</span>
+                        </p>
+                        <div class="w-full bg-gray-200 rounded-full h-4 mt-2">
+                            <div id="progress-bar" class="bg-green-500 h-4 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Section -->
+            <div id="story-section" class="hidden mt-8 p-6 bg-yellow-50 rounded-2xl border-2 border-yellow-200 flex flex-col items-center">
+                <h4 class="text-lg font-kids text-yellow-800 mb-3">História Mágica 📖</h4>
+                <p id="story-text" class="text-xl text-yellow-900 italic text-center mb-4"></p>
+                <button onclick="playStory()" class="flex items-center gap-2 bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-full transition-colors group">
+                    <span class="text-xl group-hover:scale-110 transition-transform">🔊</span>
+                    <span class="font-bold">Ouvir a História</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Final Screen (hidden by default) -->
+        <div id="final-screen" class="hidden max-w-2xl mx-auto text-center py-10">
+            <div class="bg-white p-10 rounded-3xl shadow-2xl border-8 border-yellow-400">
+                <div class="text-9xl mb-6">🥇</div>
+                <h2 class="text-4xl md:text-5xl font-kids text-blue-800 mb-4">Uau! Você conseguiu!</h2>
+                <button onclick="playVictory()" class="flex items-center gap-2 bg-blue-100 hover:bg-blue-200 text-blue-700 px-4 py-2 rounded-full transition-colors group mx-auto mb-6">
+                    <span class="text-xl group-hover:scale-110 transition-transform">🔊</span>
+                    <span class="font-bold">Ouvir Vitória</span>
+                </button>
+                <button onclick="resetGame()" class="mt-4 px-10 py-5 bg-green-500 hover:bg-green-600 text-white font-kids text-2xl rounded-2xl shadow-lg transition-transform hover:scale-105">
+                    Jogar de novo! 🎮
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur p-4 text-center text-gray-500 text-sm border-t font-medium">
+        Desenvolvido para transformar a alfabetização em uma jornada de diversão e sons! 🎵
+    </footer>
+
+    <script>
+        // ========== DADOS DO APLICATIVO ==========
+        
+        // Lições para cada par fonético - CORRIGIDAS
+        const lessons = {
+            'FV': {
+                title: "F ou V? O Sopro vs a Vibração",
+                explanation: "A letra F tem som de sopro suave (fff), sem vibrar a garganta. A letra V faz a garganta vibrar (vvv). Coloque a mão na garganta para sentir!",
+                tips: [
+                    "F é surdo: só ar (faca, fogo, fada)",
+                    "V é sonoro: garganta vibra (vaca, vela, vaso)",
+                    "Dica: F de Foca, V de Vaca",
+                    "Teste: mão na garganta para sentir o V"
+                ],
+                emoji: '🧚🐮',
+                options: ["F", "V"],
+                examples: [
+                    { word: "FACA", letter: "F", emoji: "🔪" },
+                    { word: "VACA", letter: "V", emoji: "🐮" },
+                    { word: "FOGO", letter: "F", emoji: "🔥" },
+                    { word: "VELA", letter: "V", emoji: "🕯️" }
+                ]
+            },
+            'MN': {
+                title: "M ou N? O Som do M e do N",
+                explanation: "A letra M sai com os lábios fechados (mmm). A letra N sai com a língua tocando o céu da boca atrás dos dentes (nnn).",
+                tips: [
+                    "M: lábios fechados (mão, mel, muro)",
+                    "N: língua no céu da boca (ninho, nuvem, navio)",
+                    "M antes de P e B (tambor, ombro)",
+                    "N antes das outras letras"
+                ],
+                emoji: '🐒⛵',
+                options: ["M", "N"],
+                examples: [
+                    { word: "MÃO", letter: "M", emoji: "✋" },
+                    { word: "NAVIO", letter: "N", emoji: "⛵" },
+                    { word: "MEL", letter: "M", emoji: "🍯" },
+                    { word: "NINHO", letter: "N", emoji: "🐦" }
+                ]
+            },
+            'PB': {
+                title: "P ou B? A Explosão Labial",
+                explanation: "O P e o B são sons explosivos. O P é 'surdo' (só ar) e o B é 'sonoro' (vibra a garganta). Coloque a mão na boca para sentir!",
+                tips: [
+                    "P: só ar, sem vibração (pato, pipa, pote)",
+                    "B: vibra a garganta (bola, bota, bicho)",
+                    "Dica: P de Pato, B de Bola",
+                    "P é mais seco, B é mais cheio"
+                ],
+                emoji: '🦆🎈',
+                options: ["P", "B"],
+                examples: [
+                    { word: "PATO", letter: "P", emoji: "🦆" },
+                    { word: "BOLA", letter: "B", emoji: "⚽" },
+                    { word: "PIPA", letter: "P", emoji: "🪁" },
+                    { word: "BOTA", letter: "B", emoji: "👢" }
+                ]
+            },
+            'TD': {
+                title: "T ou D? O Toque Dental",
+                explanation: "O T e o D são sons dentais. O T é 'surdo' (só ar) e o D é 'sonoro' (vibra a garganta). A língua toca atrás dos dentes!",
+                tips: [
+                    "T: surdo, só ar (tatu, teto, tomate)",
+                    "D: sonoro, vibra (dado, dedo, dente)",
+                    "Posição igual, som diferente",
+                    "Dica: T de Tatu, D de Dado"
+                ],
+                emoji: '🐢🎲',
+                options: ["T", "D"],
+                examples: [
+                    { word: "TATU", letter: "T", emoji: "🦔" },
+                    { word: "DADO", letter: "D", emoji: "🎲" },
+                    { word: "TETO", letter: "T", emoji: "🏠" },
+                    { word: "DEDO", letter: "D", emoji: "☝️" }
+                ]
+            },
+            'R_RR': {
+                title: "R ou RR? O Som do R",
+                explanation: "Um R no início tem som forte. Dois RR no meio da palavra também têm som forte. Um R entre vogais tem som fraco.",
+                tips: [
+                    "R no início: forte (rato, roda, rua)",
+                    "RR no meio: forte (carro, terra, barro)",
+                    "R entre vogais: fraco (cara, pera, para)",
+                    "Exceção: depois de N/L/S é forte"
+                ],
+                emoji: '🐭🚗',
+                options: ["R", "RR"],
+                examples: [
+                    { word: "RATO", letter: "R", emoji: "🐭" },
+                    { word: "CARRO", letter: "RR", emoji: "🚗" },
+                    { word: "CARA", letter: "R", emoji: "👨" },
+                    { word: "TERRA", letter: "RR", emoji: "🌍" }
+                ]
+            },
+            'S_SS': {
+                title: "S ou SS? Os Sons do S",
+                explanation: "O S no início tem som forte. Entre vogais tem som de Z. Com SS sempre tem som forte, mesmo entre vogais.",
+                tips: [
+                    "S no início: forte (sapo, sol, sino)",
+                    "S entre vogais: som de Z (casa, rosa, mesa)",
+                    "SS: sempre forte (passo, osso, massa)",
+                    "Dica: atenção à posição!"
+                ],
+                emoji: '🐸🐦',
+                options: ["S", "SS"],
+                examples: [
+                    { word: "SAPO", letter: "S", emoji: "🐸" },
+                    { word: "PÁSSARO", letter: "SS", emoji: "🐦" },
+                    { word: "CASA", letter: "S", emoji: "🏠" },
+                    { word: "OSSO", letter: "SS", emoji: "🦴" }
+                ]
+            }
+        };
+
+        // Exercícios CORRETOS - palavras reais com lacuna na letra correta
+        const exercises = {
+            'FV': [
+                { word: "_ACA", options: ["F", "V"], correct: "F", fullWord: "FACA", emoji: "🔪" },
+                { word: "_ACA", options: ["F", "V"], correct: "V", fullWord: "VACA", emoji: "🐮" },
+                { word: "_OCO", options: ["F", "V"], correct: "F", fullWord: "FOCO", emoji: "🎯" },
+                { word: "_ELA", options: ["F", "V"], correct: "V", fullWord: "VELA", emoji: "🕯️" },
+                { word: "_ADA", options: ["F", "V"], correct: "F", fullWord: "FADA", emoji: "🧚" },
+                { word: "_ASO", options: ["F", "V"], correct: "V", fullWord: "VASO", emoji: "🏺" },
+                { word: "_ITA", options: ["F", "V"], correct: "F", fullWord: "FITA", emoji: "🎗️" },
+                { word: "_IOLÃO", options: ["F", "V"], correct: "V", fullWord: "VIOLÃO", emoji: "🎸" },
+                { word: "_LOR", options: ["F", "V"], correct: "F", fullWord: "FLOR", emoji: "🌺" },
+                { word: "_OO", options: ["F", "V"], correct: "V", fullWord: "VOO", emoji: "✈️" }
+            ],
+            'MN': [
+                { word: "_ÃO", options: ["M", "N"], correct: "M", fullWord: "MÃO", emoji: "✋" },
+                { word: "_AVIO", options: ["M", "N"], correct: "N", fullWord: "NAVIO", emoji: "⛵" },
+                { word: "_EL", options: ["M", "N"], correct: "M", fullWord: "MEL", emoji: "🍯" },
+                { word: "_INHO", options: ["M", "N"], correct: "N", fullWord: "NINHO", emoji: "🐦" },
+                { word: "_ESA", options: ["M", "N"], correct: "M", fullWord: "MESA", emoji: "🪑" },
+                { word: "_OME", options: ["M", "N"], correct: "N", fullWord: "NOME", emoji: "📛" },
+                { word: "_ACACO", options: ["M", "N"], correct: "M", fullWord: "MACACO", emoji: "🐒" },
+                { word: "_UVEM", options: ["M", "N"], correct: "N", fullWord: "NUVEM", emoji: "☁️" },
+                { word: "_UNDO", options: ["M", "N"], correct: "M", fullWord: "MUNDO", emoji: "🌎" },
+                { word: "_ARIZ", options: ["M", "N"], correct: "N", fullWord: "NARIZ", emoji: "👃" }
+            ],
+            'PB': [
+                { word: "_ATO", options: ["P", "B"], correct: "P", fullWord: "PATO", emoji: "🦆" },
+                { word: "_OLA", options: ["P", "B"], correct: "B", fullWord: "BOLA", emoji: "⚽" },
+                { word: "_IPA", options: ["P", "B"], correct: "P", fullWord: "PIPA", emoji: "🪁" },
+                { word: "_OTA", options: ["P", "B"], correct: "B", fullWord: "BOTA", emoji: "👢" },
+                { word: "_É", options: ["P", "B"], correct: "P", fullWord: "PÉ", emoji: "🦶" },
+                { word: "_OCA", options: ["P", "B"], correct: "B", fullWord: "BOCA", emoji: "👄" },
+                { word: "_ORTA", options: ["P", "B"], correct: "P", fullWord: "PORTA", emoji: "🚪" },
+                { word: "_ANCO", options: ["P", "B"], correct: "B", fullWord: "BANCO", emoji: "💺" },
+                { word: "_APEL", options: ["P", "B"], correct: "P", fullWord: "PAPEL", emoji: "📄" },
+                { word: "_ARCO", options: ["P", "B"], correct: "B", fullWord: "BARCO", emoji: "⛵" }
+            ],
+            'TD': [
+                { word: "_ATU", options: ["T", "D"], correct: "T", fullWord: "TATU", emoji: "🦔" },
+                { word: "_ADO", options: ["T", "D"], correct: "D", fullWord: "DADO", emoji: "🎲" },
+                { word: "_ETO", options: ["T", "D"], correct: "T", fullWord: "TETO", emoji: "🏠" },
+                { word: "_EDO", options: ["T", "D"], correct: "D", fullWord: "DEDO", emoji: "☝️" },
+                { word: "_OMATE", options: ["T", "D"], correct: "T", fullWord: "TOMATE", emoji: "🍅" },
+                { word: "_ENTE", options: ["T", "D"], correct: "D", fullWord: "DENTE", emoji: "🦷" },
+                { word: "_ORTA", options: ["T", "D"], correct: "T", fullWord: "TORTA", emoji: "🥧" },
+                { word: "_OIS", options: ["T", "D"], correct: "D", fullWord: "DOIS", emoji: "2️⃣" },
+                { word: "_APETE", options: ["T", "D"], correct: "T", fullWord: "TAPETE", emoji: "🧶" },
+                { word: "_ANÇA", options: ["T", "D"], correct: "D", fullWord: "DANÇA", emoji: "💃" }
+            ],
+            'R_RR': [
+                { word: "_ATO", options: ["R", "RR"], correct: "R", fullWord: "RATO", emoji: "🐭" },
+                { word: "CA_RO", options: ["R", "RR"], correct: "RR", fullWord: "CARRO", emoji: "🚗" },
+                { word: "_ODA", options: ["R", "RR"], correct: "R", fullWord: "RODA", emoji: "🛞" },
+                { word: "TE_RA", options: ["R", "RR"], correct: "RR", fullWord: "TERRA", emoji: "🌍" },
+                { word: "_UA", options: ["R", "RR"], correct: "R", fullWord: "RUA", emoji: "🛣️" },
+                { word: "BA_RO", options: ["R", "RR"], correct: "RR", fullWord: "BARRO", emoji: "🧱" },
+                { word: "_OSA", options: ["R", "RR"], correct: "R", fullWord: "ROSA", emoji: "🌹" },
+                { word: "GE_RO", options: ["R", "RR"], correct: "R", fullWord: "GERRO", emoji: "🤮" },
+                { word: "_APIDO", options: ["R", "RR"], correct: "R", fullWord: "RÁPIDO", emoji: "⚡" },
+                { word: "PI_ATA", options: ["R", "RR"], correct: "R", fullWord: "PIRATA", emoji: "🏴‍☠️" }
+            ],
+            'S_SS': [
+                { word: "_APO", options: ["S", "SS"], correct: "S", fullWord: "SAPO", emoji: "🐸" },
+                { word: "PA_SSO", options: ["S", "SS"], correct: "SS", fullWord: "PASSO", emoji: "👣" },
+                { word: "_OL", options: ["S", "SS"], correct: "S", fullWord: "SOL", emoji: "☀️" },
+                { word: "O_SSO", options: ["S", "SS"], correct: "SS", fullWord: "OSSO", emoji: "🦴" },
+                { word: "_INO", options: ["S", "SS"], correct: "S", fullWord: "SINO", emoji: "🔔" },
+                { word: "MA_SA", options: ["S", "SS"], correct: "SS", fullWord: "MASSA", emoji: "🍝" },
+                { word: "_EIO", options: ["S", "SS"], correct: "S", fullWord: "SEIO", emoji: "👕" },
+                { word: "CE_TA", options: ["S", "SS"], correct: "SS", fullWord: "CESSA", emoji: "⏸️" },
+                { word: "_OPA", options: ["S", "SS"], correct: "S", fullWord: "SOPA", emoji: "🍲" },
+                { word: "RO_SA", options: ["S", "SS"], correct: "S", fullWord: "ROSA", emoji: "🌹" }
+            ]
+        };
+
+        // Histórias para cada par fonético
+        const stories = {
+            'FV': "A fada Flora voava sobre o vale. Ela viu a vaca Fofa com sua flor favorita. A fofa vaca vibrava de felicidade!",
+            'MN': "O macaco Mimo nadava no mar. Ele encontrou um navio com muitas maçãs. O macaco e o navio eram amigos maravilhosos!",
+            'PB': "O pato Pipo brincava com a bola. Ele viu o balão bonito no pátio. O pato e o balão pulavam para cima e para baixo!",
+            'TD': "O tatu Totó dançava com o dado. Ele tocava o tambor no teto. O tatu e o dado tinham um dia divertido!",
+            'R_RR': "O rato Rui correu rápido no carro. Ele rodou a roda e viu a terra. O rato no carro fez um ronco rico!",
+            'S_SS': "O sapo Siso viu o sol. Ele sorriu para o sábio pássaro. O sapo e o pássaro sussurravam segredos sossegados!"
+        };
+
+        // ========== VARIÁVEIS DE ESTADO ==========
+        let currentPair = null;
+        let currentExercises = [];
+        let currentStory = "";
+        let currentExerciseIndex = 0;
+        let correctAnswers = 0;
+
+        // ========== FUNÇÕES DE NAVEGAÇÃO ==========
+        function selectPair(pair) {
+            currentPair = pair;
+            const lesson = lessons[pair];
+            
+            // Atualizar a página de lição
+            document.getElementById('lesson-title').textContent = lesson.title;
+            document.getElementById('lesson-explanation').textContent = lesson.explanation;
+            
+            // Adicionar dicas
+            const tipsContainer = document.getElementById('lesson-tips');
+            tipsContainer.innerHTML = '';
+            lesson.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center gap-3';
+                li.innerHTML = `
+                    <span class="text-green-500 text-xl">✨</span>
+                    <span class="font-bold text-green-800">${tip}</span>
+                    <button onclick="speakText('${tip}')" class="text-sm opacity-60 hover:opacity-100">🔊</button>
+                `;
+                tipsContainer.appendChild(li);
+            });
+            
+            // Adicionar exemplos
+            const examplesContainer = document.getElementById('lesson-examples');
+            examplesContainer.innerHTML = '';
+            lesson.examples.forEach(example => {
+                const div = document.createElement('div');
+                div.className = 'example-image';
+                div.innerHTML = `
+                    <div class="text-3xl mb-2">${example.emoji}</div>
+                    <div class="font-kids text-lg">${example.word}</div>
+                    <div class="text-sm mt-1">Letra: ${example.letter}</div>
+                `;
+                examplesContainer.appendChild(div);
+            });
+            
+            // Alternar páginas
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('lesson-page').classList.remove('hidden');
+        }
+
+        function goBack() {
+            // Voltar para a página inicial
+            document.getElementById('landing-page').classList.remove('hidden');
+            document.getElementById('lesson-page').classList.add('hidden');
+            document.getElementById('exercise-page').classList.add('hidden');
+            document.getElementById('final-screen').classList.add('hidden');
+            
+            // Resetar estado
+            currentPair = null;
+            currentExercises = [];
+            currentExerciseIndex = 0;
+            correctAnswers = 0;
+        }
+
+        function startExercises() {
+            // Carregar exercícios e história para o par atual
+            currentExercises = exercises[currentPair];
+            currentStory = stories[currentPair];
+            
+            // Atualizar a história
+            document.getElementById('story-text').textContent = currentStory;
+            document.getElementById('story-section').classList.remove('hidden');
+            
+            // Preparar primeiro exercício
+            currentExerciseIndex = 0;
+            correctAnswers = 0;
+            loadExercise(currentExerciseIndex);
+            
+            // Alternar páginas
+            document.getElementById('lesson-page').classList.add('hidden');
+            document.getElementById('exercise-page').classList.remove('hidden');
+        }
+
+        // ========== FUNÇÕES DO EXERCÍCIO ==========
+        function loadExercise(index) {
+            const exercise = currentExercises[index];
+            
+            // Mostrar loading
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('exercise-content').classList.add('hidden');
+            
+            setTimeout(() => {
+                // Atualizar elementos da interface
+                document.getElementById('word-with-gap').textContent = exercise.word;
+                document.getElementById('exercise-image').innerHTML = `<span class="text-6xl">${exercise.emoji}</span>`;
+                document.getElementById('current-exercise').textContent = index + 1;
+                document.getElementById('total-exercises').textContent = currentExercises.length;
+                
+                // Atualizar barra de progresso
+                const progressPercent = ((index + 1) / currentExercises.length) * 100;
+                document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+                
+                // Criar botões de opção
+                const optionsContainer = document.getElementById('options-container');
+                optionsContainer.innerHTML = '';
+                
+                exercise.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'py-6 md:py-8 bg-blue-500 hover:bg-blue-600 text-white text-3xl md:text-4xl font-kids rounded-3xl shadow-xl transition-all option-letter';
+                    button.textContent = option;
+                    button.onclick = () => checkAnswer(option, exercise.correct);
+                    optionsContainer.appendChild(button);
+                });
+                
+                // Alternar estados
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('exercise-content').classList.remove('hidden');
+            }, 500);
+        }
+
+        function checkAnswer(selected, correct) {
+            const options = document.querySelectorAll('#options-container button');
+            const exercise = currentExercises[currentExerciseIndex];
+            
+            // Desabilitar todos os botões
+            options.forEach(btn => {
+                btn.disabled = true;
+                btn.onclick = null;
+            });
+            
+            // Mostrar feedback
+            const feedbackOverlay = document.getElementById('feedback-overlay');
+            const feedbackEmoji = document.getElementById('feedback-emoji');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackWord = document.getElementById('feedback-word');
+            
+            if (selected === correct) {
+                // Resposta correta
+                correctAnswers++;
+                feedbackOverlay.className = 'absolute inset-0 flex items-center justify-center z-20 bg-green-500/95';
+                feedbackEmoji.textContent = '🌟';
+                feedbackTitle.textContent = 'CORRETO!';
+                feedbackWord.textContent = exercise.fullWord;
+                speakText(`Muito bem! ${exercise.fullWord}`);
+                
+                // Destacar botão correto
+                options.forEach(btn => {
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                    }
+                });
+            } else {
+                // Resposta incorreta
+                feedbackOverlay.className = 'absolute inset-0 flex items-center justify-center z-20 bg-red-500/95';
+                feedbackEmoji.textContent = '💡';
+                feedbackTitle.textContent = 'OPS!';
+                feedbackWord.textContent = exercise.fullWord;
+                speakText("Quase lá! A resposta certa é " + exercise.fullWord);
+                
+                // Destacar botões
+                options.forEach(btn => {
+                    if (btn.textContent === correct) {
+                        btn.classList.add('correct');
+                    }
+                    if (btn.textContent === selected) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+            }
+            
+            // Mostrar feedback
+            feedbackOverlay.classList.remove('hidden');
+            
+            // Avançar para próximo exercício após delay
+            setTimeout(() => {
+                feedbackOverlay.classList.add('hidden');
+                
+                if (currentExerciseIndex < currentExercises.length - 1) {
+                    currentExerciseIndex++;
+                    loadExercise(currentExerciseIndex);
+                } else {
+                    // Todos os exercícios completos
+                    showFinalScreen();
+                }
+            }, 2500);
+        }
+
+        function showFinalScreen() {
+            // Calcular pontuação
+            const score = Math.round((correctAnswers / currentExercises.length) * 100);
+            
+            // Adicionar mensagem personalizada baseada na pontuação
+            let message = "Parabéns! Você completou todos os desafios!";
+            if (score === 100) {
+                message = "Perfeito! Você é um verdadeiro Mestre das Letras! 🏆";
+            } else if (score >= 80) {
+                message = "Excelente! Você domina esses sons! 🎯";
+            } else if (score >= 60) {
+                message = "Muito bom! Continue praticando! ✨";
+            }
+            
+            // Atualizar mensagem na tela final
+            const victoryMessage = document.querySelector('#final-screen h2');
+            victoryMessage.textContent = message;
+            
+            // Alternar páginas
+            document.getElementById('exercise-page').classList.add('hidden');
+            document.getElementById('final-screen').classList.remove('hidden');
+        }
+
+        function resetGame() {
+            goBack();
+        }
+
+        // ========== FUNÇÕES DE ÁUDIO ==========
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.2;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function playLessonAudio() {
+            const lesson = lessons[currentPair];
+            const text = `${lesson.title}. ${lesson.explanation}. ${lesson.tips.join('. ')}`;
+            speakText(text);
+        }
+
+        function playInstruction() {
+            speakText("Complete a palavra clicando na letra certa! Escolha entre as duas opções.");
+        }
+
+        function playWord() {
+            const exercise = currentExercises[currentExerciseIndex];
+            speakText(exercise.fullWord);
+        }
+
+        function playStory() {
+            speakText(currentStory);
+        }
+
+        function playVictory() {
+            const message = "Parabéns! Você completou todos os desafios e agora é um Mestre das Letras!";
+            speakText(message);
+        }
+
+        // ========== INICIALIZAÇÃO ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar suporte para Web Speech API
+            if (!('speechSynthesis' in window)) {
+                const footer = document.querySelector('footer');
+                footer.innerHTML += '<div class="text-red-500 text-xs mt-1">(Voz não disponível neste navegador)</div>';
+            }
+            
+            // Garantir que apenas a landing page esteja visível inicialmente
+            document.getElementById('landing-page').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
